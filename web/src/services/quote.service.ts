@@ -22,7 +22,7 @@ export const findAll = async (signal?: AbortSignal): Promise<Quote[]> => {
 };
 
 /**
- * Shuffle Algorithm
+ * Shuffle
  */
 
 const shuffle = <T>(items: T[]): T[] => {
@@ -38,7 +38,7 @@ const shuffle = <T>(items: T[]): T[] => {
 };
 
 /**
- * Random Quote Generator
+ * Random Quote
  */
 
 export const createQuotePicker = (quotes: Quote[]) => {
@@ -56,7 +56,7 @@ export const createQuotePicker = (quotes: Quote[]) => {
       throw new Error("No quotes found");
     }
 
-    // Reset the queue when the selected category changes.
+    // Reset the queue when the selected category changes
     if (currentCategoryId !== categoryId) {
       remaining = [];
       currentCategoryId = categoryId;

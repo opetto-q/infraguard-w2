@@ -15,7 +15,7 @@ COPY package.json pnpm-lock.yaml ./
 FROM base AS dev
 
 # install all dependencies
-RUN pnpm install --frozen-lockfile --allow-build=esbuild
+RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt
 
 # copy application source code
 COPY . .
@@ -31,7 +31,7 @@ CMD ["pnpm", "dev"]
 FROM base AS build
 
 # install all dependencies
-RUN pnpm install --frozen-lockfile --allow-build=esbuild
+RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt
 
 # copy application source code
 COPY . .
@@ -53,7 +53,7 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
 
 # install production dependencies only
-RUN pnpm install --prod --frozen-lockfile
+RUN pnpm install --prod --frozen-lockfile --allow-build=bcrypt
 
 # copy compiled application from build stage
 COPY --from=build /app/dist ./dist

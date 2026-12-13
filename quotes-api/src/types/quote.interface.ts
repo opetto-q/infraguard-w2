@@ -6,4 +6,5 @@ export interface BaseQuote {
 
 export interface Quote extends BaseQuote {
   id: number;
+  createdAt: Date;
 }

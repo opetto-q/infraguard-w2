@@ -6,8 +6,14 @@ import express, { type Express } from "express";
 import cors from "cors";
 import helmet from "helmet";
 
-import { categoriesRouter } from "./categories/categories.router.js";
-import { quotesRouter } from "./quotes/quotes.router.js";
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
+
+import healthRouter from "./routes/health.route.js";
+import quoteRouter from "./routes/quote.route.js";
+import categoryRouter from "./routes/category.route.js";
+
+import { errorHandler } from "./middlewares/error.middleware.js";
 
 /**
  * App Configuration
@@ -20,16 +26,23 @@ app.use(cors());
 app.use(express.json());
 
 /**
+ * Swagger
+ */
+
+app.use("/documentation", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+/**
  * Routes
  */
 
-app.get("/health", (req, res) => {
-  res.status(200).json({
-    status: "OK",
-  });
-});
+app.use("/health", healthRouter);
+app.use("/quote", quoteRouter);
+app.use("/category", categoryRouter);
 
-app.use("/quote", quotesRouter);
-app.use("/category", categoriesRouter);
+/**
+ * Error Handler
+ */
+
+app.use(errorHandler);
 
 export default app;

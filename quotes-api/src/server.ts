@@ -2,25 +2,27 @@
  * Required External Modules
  */
 
-import * as dotenv from "dotenv";
 import app from "./app.js";
-
-dotenv.config();
-
-/**
- * App Variables
- */
-
-if (!process.env.PORT) {
-  process.exit(1);
-}
-
-const PORT: number = parseInt(process.env.PORT, 10);
+import { env } from "./config/env.js";
+import { db } from "./config/db.js";
 
 /**
  * Server Activation
  */
 
-app.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await db.query("SELECT 1");
+
+    console.log("Database connected successfully");
+
+    app.listen(env.PORT, () => {
+      console.log(`Server running at http://localhost:${env.PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
