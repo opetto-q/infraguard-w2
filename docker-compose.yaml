@@ -3,7 +3,6 @@ name: infraguard
 services:
   db:
     image: postgres:19-alpine
-    container_name: db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -27,7 +26,6 @@ services:
     build:
       context: ./quotes-api
       target: prod
-    container_name: quotes-api
     restart: unless-stopped
     ports:
       - "5000:5000"
@@ -44,7 +42,6 @@ services:
     build:
       context: ./web
       target: prod
-    container_name: web
     restart: unless-stopped
     ports:
       - "3000:3000"

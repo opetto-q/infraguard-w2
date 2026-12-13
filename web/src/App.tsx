@@ -33,7 +33,6 @@ function QuotePage() {
   const latestRequest = useRef(0);
 
   const loadQuote = useCallback(async (id?: number) => {
-    // Hanya hasil request terbaru yang dipakai (mencegah balapan saat klik cepat).
     const requestId = ++latestRequest.current;
 
     setLoading(true);
@@ -43,14 +42,14 @@ function QuotePage() {
       let next: Quote;
 
       if (id === undefined) {
-        // GET /quote -> satu quote acak. Diulang (maks. 5x) kalau sama dengan sebelumnya.
+        // GET /quote
         next = await findRandomQuote();
 
         for (let i = 0; i < 5 && next.id === lastQuoteId.current; i++) {
           next = await findRandomQuote();
         }
       } else {
-        // GET /quote/category/:id -> semua quote di kategori, lalu pilih acak.
+        // GET /quote/category/:id
         const quotes = await findQuotesByCategory(id);
 
         if (quotes.length === 0) {
@@ -84,7 +83,6 @@ function QuotePage() {
   useEffect(() => {
     let cancelled = false;
 
-    // Kategori hanya untuk dropdown; kalau gagal, dropdown tetap berisi "All categories".
     findCategories()
       .then((data) => {
         if (!cancelled) setCategories(data);

@@ -19,6 +19,7 @@ services:
       retries: 5
 
   quotes-api:
+    image: infraguard-quotes-api:dev
     build:
       context: ./quotes-api
       target: dev
@@ -34,6 +35,7 @@ services:
         condition: service_healthy
 
   web:
+    image: infraguard-web:dev
     build:
       context: ./web
       target: dev
