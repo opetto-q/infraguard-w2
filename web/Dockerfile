@@ -1,12 +1,11 @@
 # base stage
-FROM node:24-alpine AS base
+FROM node:24-slim AS base
 
 # set working directory
 WORKDIR /app
 
-# enable pnpm
+# install pnpm
 RUN corepack enable
-
 # copy package configuration and lockfile
 COPY package*.json ./
 COPY pnpm-lock.yaml ./

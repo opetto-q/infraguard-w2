@@ -13,7 +13,7 @@ const quoteFields = `
 `;
 
 // Read all
-export const findAll = async (): Promise<Quote[]> => {
+export const findQuotes = async (): Promise<Quote[]> => {
   const result = await db.query<Quote>(
     `SELECT ${quoteFields}
      FROM quotes
@@ -24,7 +24,7 @@ export const findAll = async (): Promise<Quote[]> => {
 };
 
 // Read by ID
-export const findById = async (id: number): Promise<Quote> => {
+export const findQuoteById = async (id: number): Promise<Quote> => {
   const result = await db.query<Quote>(
     `SELECT ${quoteFields}
      FROM quotes
@@ -42,8 +42,10 @@ export const findById = async (id: number): Promise<Quote> => {
 };
 
 // Read by category
-export const findByCategory = async (categoryId: number): Promise<Quote[]> => {
-  await CategoryService.findById(categoryId);
+export const findQuotesByCategory = async (
+  categoryId: number
+): Promise<Quote[]> => {
+  await CategoryService.findCategoryById(categoryId);
 
   const result = await db.query<Quote>(
     `SELECT ${quoteFields}
@@ -57,7 +59,7 @@ export const findByCategory = async (categoryId: number): Promise<Quote[]> => {
 };
 
 // Random quote
-export const findRandom = async (): Promise<Quote> => {
+export const findRandomQuote = async (): Promise<Quote> => {
   const result = await db.query<Quote>(
     `SELECT ${quoteFields}
      FROM quotes
@@ -75,9 +77,9 @@ export const findRandom = async (): Promise<Quote> => {
 };
 
 // Create
-export const create = async (input: BaseQuote): Promise<Quote> => {
+export const createQuote = async (input: BaseQuote): Promise<Quote> => {
   try {
-    await CategoryService.findById(input.categoryId);
+    await CategoryService.findCategoryById(input.categoryId);
 
     const result = await db.query<Quote>(
       `INSERT INTO quotes (quote, author, category_id)
@@ -107,10 +109,13 @@ export const create = async (input: BaseQuote): Promise<Quote> => {
 };
 
 // Update
-export const update = async (id: number, input: BaseQuote): Promise<Quote> => {
+export const updateQuote = async (
+  id: number,
+  input: BaseQuote
+): Promise<Quote> => {
   try {
-    await findById(id);
-    await CategoryService.findById(input.categoryId);
+    await findQuoteById(id);
+    await CategoryService.findCategoryById(input.categoryId);
 
     const result = await db.query<Quote>(
       `UPDATE quotes
@@ -143,7 +148,7 @@ export const update = async (id: number, input: BaseQuote): Promise<Quote> => {
 };
 
 // Delete
-export const remove = async (id: number): Promise<Quote> => {
+export const removeQuote = async (id: number): Promise<Quote> => {
   const result = await db.query<Quote>(
     `DELETE FROM quotes
      WHERE id = $1

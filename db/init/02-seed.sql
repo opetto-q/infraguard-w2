@@ -7,8 +7,10 @@ VALUES
     ('Life Lessons')
 ON CONFLICT (name) DO NOTHING;
 
+
 -- Seed Quotes
-INSERT INTO quotes (quote, author, category_id) VALUES
+INSERT INTO quotes (quote, author, category_id)
+VALUES
 (
     'We are much too much inclined in these days to divide people into permanent categories, forgetting that a category only exists for its special purpose and must be forgotten as soon as that purpose is served.',
     'Dorothy L. Sayers',
@@ -43,4 +45,19 @@ INSERT INTO quotes (quote, author, category_id) VALUES
     'The trouble is if you don''t spend your life yourself, other people spend it for you.',
     'Peter Shaffer',
     (SELECT id FROM categories WHERE name = 'Life Lessons')
+),
+(
+    'Yesterday is history, tomorrow is a mystery, today is a gift of God, which is why we call it the present.',
+    'Bill Keane',
+    (SELECT id FROM categories WHERE name = 'Hope')
+),
+(
+    'I felt my lungs inflate with the onrush of scenery—air, mountains, trees, people. I thought, "This is what it is to be happy.',
+    'Sylvia Plath',
+    (SELECT id FROM categories WHERE name = 'Happiness')
+),
+(
+    'The very least you can do in your life is figure out what you hope for. And the most you can do is live inside that hope. Not admire it from a distance but live right in it, under its roof.',
+    'Barbara Kingsolver',
+    (SELECT id FROM categories WHERE name = 'Hope')
 );

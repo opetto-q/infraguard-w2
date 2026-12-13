@@ -1,22 +1,75 @@
-/**
- * Required External Modules
- */
+import type { Category, BaseCategory } from "../types/category.interface.js";
 
-import type { Category } from "../interfaces/category.interface.js";
+const API_URL = "/api/category";
 
-/**
- * API Functions
- */
-
-// GET all categories
-export const findAll = async (signal?: AbortSignal): Promise<Category[]> => {
-  const response = await fetch("/api/category", { signal });
+// Read all
+export const findCategories = async (): Promise<Category[]> => {
+  const response = await fetch(`${API_URL}/all`);
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch categories: ${response.status}`);
+    throw new Error("Failed to fetch categories");
   }
 
-  const categories: Category[] = await response.json();
+  return response.json();
+};
 
-  return categories;
+// Read by ID
+export const findCategoryById = async (id: number): Promise<Category> => {
+  const response = await fetch(`${API_URL}/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch category");
+  }
+
+  return response.json();
+};
+
+// Create
+export const createCategory = async (
+  input: BaseCategory
+): Promise<Category> => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create category");
+  }
+
+  return response.json();
+};
+
+// Update
+export const updateCategory = async (
+  id: number,
+  input: BaseCategory
+): Promise<Category> => {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update category");
+  }
+
+  return response.json();
+};
+
+// Delete
+export const removeCategory = async (id: number): Promise<void> => {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to delete category");
+  }
 };

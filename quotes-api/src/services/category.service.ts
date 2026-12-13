@@ -4,7 +4,7 @@ import { HttpError } from "../utils/http-error.js";
 import type { BaseCategory, Category } from "../types/category.interface.js";
 
 // Read all
-export const findAll = async (): Promise<Category[]> => {
+export const findCategories = async (): Promise<Category[]> => {
   const result = await db.query<Category>(
     "SELECT * FROM categories ORDER BY id"
   );
@@ -13,7 +13,7 @@ export const findAll = async (): Promise<Category[]> => {
 };
 
 // Read by ID
-export const findById = async (id: number): Promise<Category> => {
+export const findCategoryById = async (id: number): Promise<Category> => {
   const result = await db.query<Category>(
     "SELECT * FROM categories WHERE id = $1",
     [id]
@@ -27,7 +27,9 @@ export const findById = async (id: number): Promise<Category> => {
 };
 
 // Create
-export const create = async (input: BaseCategory): Promise<Category> => {
+export const createCategory = async (
+  input: BaseCategory
+): Promise<Category> => {
   try {
     const result = await db.query<Category>(
       `INSERT INTO categories (name)
@@ -53,7 +55,7 @@ export const create = async (input: BaseCategory): Promise<Category> => {
 };
 
 // Update
-export const update = async (
+export const updateCategory = async (
   id: number,
   input: BaseCategory
 ): Promise<Category> => {
@@ -85,7 +87,7 @@ export const update = async (
 };
 
 // Delete
-export const remove = async (id: number): Promise<Category> => {
+export const removeCategory = async (id: number): Promise<Category> => {
   try {
     const result = await db.query<Category>(
       `DELETE FROM categories

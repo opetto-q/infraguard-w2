@@ -2,58 +2,58 @@ import type { Request, Response } from "express";
 import * as QuoteService from "../services/quote.service.js";
 
 // GET /quote
-export const findRandom = async (req: Request, res: Response) => {
-  const quote = await QuoteService.findRandom();
+export const findRandomQuote = async (req: Request, res: Response) => {
+  const quote = await QuoteService.findRandomQuote();
 
   return res.status(200).json(quote);
 };
 
 // GET /quote/all
-export const findAll = async (req: Request, res: Response) => {
-  const quotes = await QuoteService.findAll();
+export const findQuotes = async (req: Request, res: Response) => {
+  const quotes = await QuoteService.findQuotes();
 
   return res.status(200).json(quotes);
 };
 
 // GET /quote/:id
-export const findById = async (req: Request, res: Response) => {
+export const findQuoteById = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
-  const quote = await QuoteService.findById(id);
+  const quote = await QuoteService.findQuoteById(id);
 
   return res.status(200).json(quote);
 };
 
 // GET /quote/category/:categoryId
-export const findByCategory = async (req: Request, res: Response) => {
+export const findQuotesByCategory = async (req: Request, res: Response) => {
   const categoryId = Number(req.params.categoryId);
 
-  const quotes = await QuoteService.findByCategory(categoryId);
+  const quotes = await QuoteService.findQuotesByCategory(categoryId);
 
   return res.status(200).json(quotes);
 };
 
 // POST /quote
-export const create = async (req: Request, res: Response) => {
-  const quote = await QuoteService.create(req.body);
+export const createQuote = async (req: Request, res: Response) => {
+  const quote = await QuoteService.createQuote(req.body);
 
   return res.status(201).json(quote);
 };
 
 // PUT /quote/:id
-export const update = async (req: Request, res: Response) => {
+export const updateQuote = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
-  const quote = await QuoteService.update(id, req.body);
+  const quote = await QuoteService.updateQuote(id, req.body);
 
   return res.status(200).json(quote);
 };
 
 // DELETE /quote/:id
-export const remove = async (req: Request, res: Response) => {
+export const removeQuote = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
 
-  const quote = await QuoteService.remove(id);
+  const quote = await QuoteService.removeQuote(id);
 
   return res.status(200).json(quote);
 };

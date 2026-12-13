@@ -1,12 +1,11 @@
 # base stage
-FROM node:24-alpine AS base
+FROM node:24-slim AS base
 
 # set working directory
 WORKDIR /app
 
-# enable pnpm
+# install pnpm
 RUN corepack enable
-
 # copy package configuration and lockfile
 COPY package.json pnpm-lock.yaml ./
 
@@ -15,7 +14,7 @@ COPY package.json pnpm-lock.yaml ./
 FROM base AS dev
 
 # install all dependencies
-RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt
+RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt,@scarf/scarf
 
 # copy application source code
 COPY . .
@@ -31,7 +30,7 @@ CMD ["pnpm", "dev"]
 FROM base AS build
 
 # install all dependencies
-RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt
+RUN pnpm install --frozen-lockfile --allow-build=esbuild,bcrypt,@scarf/scarf
 
 # copy application source code
 COPY . .
@@ -41,19 +40,18 @@ RUN pnpm build
 
 
 # production stage
-FROM node:24-alpine AS prod
+FROM node:24-slim AS prod
 
 # set working directory
 WORKDIR /app
 
-# enable pnpm
+# install pnpm
 RUN corepack enable
-
 # copy package configuration and lockfile
 COPY package.json pnpm-lock.yaml ./
 
 # install production dependencies only
-RUN pnpm install --prod --frozen-lockfile --allow-build=bcrypt
+RUN pnpm install --prod --frozen-lockfile --allow-build=bcrypt,@scarf/scarf
 
 # copy compiled application from build stage
 COPY --from=build /app/dist ./dist

@@ -1,89 +1,99 @@
-/**
- * Required External Modules
- */
+import type { Quote, BaseQuote } from "../types/quote.interface.js";
 
-import type { Quote } from "../interfaces/quote.interface.js";
+const API_URL = "/api/quote";
 
-/**
- * API Functions
- */
-
-// GET all quotes
-export const findAll = async (signal?: AbortSignal): Promise<Quote[]> => {
-  const response = await fetch("/api/quote", { signal });
+// Read random
+export const findRandomQuote = async (): Promise<Quote> => {
+  const response = await fetch(API_URL);
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch quotes: ${response.status}`);
+    throw new Error("Failed to fetch random quote");
   }
 
-  const quotes: Quote[] = await response.json();
-
-  return quotes;
+  return response.json();
 };
 
-/**
- * Shuffle
- */
+// Read all
+export const findQuotes = async (): Promise<Quote[]> => {
+  const response = await fetch(`${API_URL}/all`);
 
-const shuffle = <T>(items: T[]): T[] => {
-  const result = [...items];
-
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [result[i], result[j]] = [result[j], result[i]];
+  if (!response.ok) {
+    throw new Error("Failed to fetch quotes");
   }
 
-  return result;
+  return response.json();
 };
 
-/**
- * Random Quote
- */
+// Read by ID
+export const findQuoteById = async (id: number): Promise<Quote> => {
+  const response = await fetch(`${API_URL}/${id}`);
 
-export const createQuotePicker = (quotes: Quote[]) => {
-  let remaining: Quote[] = [];
-  let lastQuoteId: number | undefined;
-  let currentCategoryId: number | undefined;
+  if (!response.ok) {
+    throw new Error("Failed to fetch quote");
+  }
 
-  return (categoryId?: number): Quote => {
-    const filteredQuotes =
-      categoryId === undefined
-        ? quotes
-        : quotes.filter((quote) => quote.categoryId === categoryId);
+  return response.json();
+};
 
-    if (filteredQuotes.length === 0) {
-      throw new Error("No quotes found");
-    }
+// Read by category
+export const findQuotesByCategory = async (
+  categoryId: number
+): Promise<Quote[]> => {
+  const response = await fetch(`${API_URL}/category/${categoryId}`);
 
-    // Reset the queue when the selected category changes
-    if (currentCategoryId !== categoryId) {
-      remaining = [];
-      currentCategoryId = categoryId;
-    }
+  if (!response.ok) {
+    throw new Error("Failed to fetch quotes by category");
+  }
 
-    const availableIds = new Set(filteredQuotes.map((quote) => quote.id));
+  return response.json();
+};
 
-    remaining = remaining.filter((quote) => availableIds.has(quote.id));
+// Create
+export const createQuote = async (input: BaseQuote): Promise<Quote> => {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+  });
 
-    if (remaining.length === 0) {
-      remaining = shuffle(filteredQuotes);
+  if (!response.ok) {
+    throw new Error("Failed to create quote");
+  }
 
-      if (
-        remaining.length > 1 &&
-        remaining[remaining.length - 1].id === lastQuoteId
-      ) {
-        [remaining[0], remaining[remaining.length - 1]] = [
-          remaining[remaining.length - 1],
-          remaining[0],
-        ];
-      }
-    }
+  return response.json();
+};
 
-    const quote = remaining.pop()!;
+// Update
+export const updateQuote = async (
+  id: number,
+  input: BaseQuote
+): Promise<Quote> => {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+  });
 
-    lastQuoteId = quote.id;
+  if (!response.ok) {
+    throw new Error("Failed to update quote");
+  }
 
-    return quote;
-  };
+  return response.json();
+};
+
+// Delete
+export const removeQuote = async (id: number): Promise<Quote> => {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to delete quote");
+  }
+
+  return response.json();
 };
