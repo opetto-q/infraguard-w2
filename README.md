@@ -12,6 +12,7 @@ A containerized quotes application built with React, Express, and PostgreSQL, or
 - Frontend: React, Vite, Nginx
 - Backend: Node.js, Express, TypeScript
 - Database: PostgreSQL
+- Database UI: Adminer
 - Infrastructure: Docker, Docker Compose
 
 ## Project Structure
@@ -53,23 +54,24 @@ Access the application:
 
 - Web: http://localhost:3000
 - API: http://localhost:5000
+- Adminer: http://localhost:8080
 
-The stack consists of three services:
+## Services
 
 - `web`: React frontend served by Nginx.
 - `quotes-api`: Express REST API.
 - `db`: PostgreSQL database with persistent named volume storage.
+- `adminer`: Web-based database management interface.
 
 ## Features
 
-- Retrieve random quotes.
-- Retrieve quotes by ID.
+- Retrieve random quotes and quotes by ID.
 - Browse quote categories.
 - Submit new quotes through the web form.
 - Store quotes in PostgreSQL.
 - Initialize database tables and seed data automatically on first database creation.
 - Persist database data using a named volume.
-- Wait for the database healthcheck before starting the API.
+- Wait for database healthcheck before starting the API.
 
 ## API Endpoints
 
