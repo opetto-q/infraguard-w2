@@ -1,11 +1,9 @@
 :root {
-  /* Colors */
   --bg: #e3dac4;
   --paper: #f8f4e8;
   --ink: #1b1a17;
   --ink-soft: #5a564d;
 
-  /* Typography */
   --serif: "EB Garamond", "Cormorant Garamond", Garamond, "Times New Roman",
     serif;
 

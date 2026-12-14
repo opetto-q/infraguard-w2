@@ -19,7 +19,7 @@ import type { Category } from "./types/category.interface.js";
 import "./App.css";
 
 /**
- * Quote Page (state + data fetching, tampilan ada di QuoteCard)
+ * Quote Page
  */
 
 function QuotePage() {
@@ -114,7 +114,7 @@ function QuotePage() {
 }
 
 /**
- * App: hash router kecil. "#/" = quote, "#/add" = form POST /quote
+ * App
  */
 
 const getRoute = () => window.location.hash.replace(/^#/, "") || "/";
