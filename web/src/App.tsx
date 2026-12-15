@@ -1,6 +1,4 @@
-/**
- * Required External Modules
- */
+// Required External Modules
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -18,9 +16,7 @@ import type { Category } from "./types/category.interface.js";
 
 import "./App.css";
 
-/**
- * Quote Page
- */
+// Quote Page
 
 function QuotePage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -113,9 +109,7 @@ function QuotePage() {
   );
 }
 
-/**
- * App
- */
+// App
 
 const getRoute = () => window.location.hash.replace(/^#/, "") || "/";
 

@@ -1,14 +1,10 @@
-/**
- * Required External Modules
- */
+// Required External Modules
 
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { db } from "./config/db.js";
 
-/**
- * Server Activation
- */
+// Server Activation
 
 const startServer = async () => {
   try {

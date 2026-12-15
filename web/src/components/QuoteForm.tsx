@@ -1,6 +1,4 @@
-/**
- * Required External Modules
- */
+// Required External Modules
 
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
@@ -10,18 +8,14 @@ import { createQuote } from "../services/quote.service.js";
 
 import type { Category } from "../types/category.interface.js";
 
-/**
- * Types
- */
+// Types
 
 type Status =
   | { type: "idle" }
   | { type: "success" }
   | { type: "error"; message: string };
 
-/**
- * AddQuoteForm Component
- */
+// AddQuoteForm Component
 
 function AddQuoteForm() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -31,9 +25,7 @@ function AddQuoteForm() {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<Status>({ type: "idle" });
 
-  /**
-   * Fetch Categories
-   */
+  //  Fetch Categories
 
   useEffect(() => {
     let cancelled = false;
@@ -57,9 +49,7 @@ function AddQuoteForm() {
     };
   }, []);
 
-  /**
-   * Handlers
-   */
+  // Form Handlers
 
   const onChange =
     (setter: (value: string) => void) =>
@@ -102,9 +92,7 @@ function AddQuoteForm() {
     }
   };
 
-  /**
-   * Component UI
-   */
+  // Component UI
 
   return (
     <main className="page">

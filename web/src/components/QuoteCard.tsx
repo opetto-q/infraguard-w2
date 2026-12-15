@@ -1,9 +1,7 @@
 import type { Quote } from "../types/quote.interface.js";
 import type { Category } from "../types/category.interface.js";
 
-/**
- * Types
- */
+// Types
 
 interface QuoteCardProps {
   quote: Quote | null;
@@ -15,9 +13,7 @@ interface QuoteCardProps {
   onRandom: () => void;
 }
 
-/**
- * QuoteCard Component
- */
+// QuoteCard Component
 
 function QuoteCard({
   quote,
